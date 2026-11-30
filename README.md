@@ -5,6 +5,48 @@ members, farmers and rural stakeholders. It is being developed for SIH problem
 statement 26088: **Multilingual Cooperative Governance & Legal Assistance
 Chatbot**.
 
+---
+
+## 📚 Documentation Index
+
+**Start Here:**
+- 🏠 **[README.md](README.md)** - This file (project overview)
+- 🚀 **[RUN_APPLICATION.md](RUN_APPLICATION.md)** - How to run locally
+- 🐳 **[DOCKER_README.md](DOCKER_README.md)** - Docker deployment guide
+- 📋 **[SUBMISSION_GUIDE.md](SUBMISSION_GUIDE.md)** - For project evaluation
+
+**For Developers:**
+- 🤖 **[AGENTS.md](AGENTS.md)** - AI assistant coding rules (READ FIRST!)
+- 💬 **[CLAUDE.md](CLAUDE.md)** - Claude AI specific guidance
+- 🎯 **[.cursorrules](.cursorrules)** - Cursor AI configuration
+- 📊 **[PHASES.md](PHASES.md)** - Development phases and status
+- 🧠 **[MEMORY.md](MEMORY.md)** - Architectural decisions and lessons
+
+**Quick Reference:**
+- 🐳 **[DOCKER_QUICK_REFERENCE.md](DOCKER_QUICK_REFERENCE.md)** - Docker commands cheat sheet
+- 📖 **API Docs** - http://localhost:8000/docs (when running)
+
+---
+
+## 🐳 Quick Start with Docker (Recommended for Submission)
+
+The easiest way to run Sahayak AI is using Docker:
+
+```bash
+# Windows
+start-docker.bat
+
+# Linux/Mac
+docker-compose up --build -d
+```
+
+**Access the application:**
+- Frontend: http://localhost
+- Backend API: http://localhost:8000
+- API Docs: http://localhost:8000/docs
+
+See [DOCKER_README.md](DOCKER_README.md) for detailed Docker setup and troubleshooting.
+
 ## What works in this phase
 
 - A white, premium, responsive web experience with public landing and voice

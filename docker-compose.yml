@@ -1,0 +1,71 @@
+version: '3.8'
+
+services:
+  # Backend FastAPI service
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: sahayak-backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - backend/.env
+    environment:
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+      - CORS_ORIGINS=http://localhost:5173,http://localhost,http://localhost:80
+      - GUEST_SESSION_API_URL=http://backend:8000
+    volumes:
+      # Mount Google Cloud credentials if available
+      - ./backend/project-d8fe05cb-90bb-4815-aca-c79b84dcbad5.json:/app/credentials.json:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('http://localhost:8000/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - sahayak-network
+
+  # LiveKit Agent worker
+  agent:
+    build:
+      context: .
+      dockerfile: Dockerfile.agent
+    container_name: sahayak-agent
+    env_file:
+      - backend/.env
+    environment:
+      - GUEST_SESSION_API_URL=http://backend:8000
+    volumes:
+      # Mount Google Cloud credentials if available
+      - ./backend/project-d8fe05cb-90bb-4815-aca-c79b84dcbad5.json:/app/credentials.json:ro
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - sahayak-network
+
+  # Frontend React service
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: sahayak-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - sahayak-network
+
+networks:
+  sahayak-network:
+    driver: bridge
+
+volumes:
+  google-credentials:

@@ -1,14 +1,97 @@
+# ===========================================
+# Backend Specific .gitignore
+# ===========================================
+
+# Virtual environments
 .venv/
+venv/
+ENV/
+env/
+.virtualenv/
+
+# Python cache
 __pycache__/
 *.py[cod]
+*$py.class
+*.pyc
+*.pyo
+
+# Distribution / packaging
 *.egg-info/
+*.egg
+dist/
+build/
+*.whl
+
+# Environment variables - NEVER COMMIT!
 .env
 .env.local
-sahayak-dev.db
-.sahayak-dev-jwt
+.env.production
+.env.*.local
 
-# Google Cloud credentials
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+sahayak-dev.db
+
+# JWT secrets
+.sahayak-dev-jwt
+*.secret
+*.key
+
+# Google Cloud credentials - CRITICAL!
 *.json
+# Allow these specific JSON files:
 !package.json
 !package-lock.json
 !tsconfig.json
+!.vscode/*.json
+
+# Testing
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage/
+.tox/
+.hypothesis/
+*.cover
+
+# Logs
+*.log
+logs/
+
+# Data directories (uploaded/processed data)
+data/
+uploads/
+documents/
+cache/
+temp/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.bak
+*.backup
+test_*.py
+scratch.py
+debug.py
+
+# ===========================================
+# Keep These Files (should be in Git)
+# ===========================================
+# ✅ .env.example
+# ✅ requirements*.txt
+# ✅ app/ (all Python code)
+# ✅ tests/ (all test files)
+# ✅ *.md (documentation)

@@ -1,0 +1,99 @@
+# Cursor AI Rules - Sahayak AI Project
+
+This project uses shared AI rules. See AGENTS.md for complete guidelines.
+
+## Quick Reference
+
+**📖 Read First:**
+- [AGENTS.md](AGENTS.md) - Complete coding standards and rules
+- [README.md](README.md) - Project overview
+- [PHASES.md](PHASES.md) - Development phases
+- [MEMORY.md](MEMORY.md) - Project decisions
+
+**All rules from AGENTS.md apply to Cursor.**
+
+## Cursor-Specific Features
+
+### Auto-completion Rules
+
+**Use:**
+- ✅ Async/await patterns (backend)
+- ✅ TypeScript strict types (frontend)
+- ✅ Existing import patterns
+- ✅ Project naming conventions
+
+**Avoid:**
+- ❌ Sync database queries
+- ❌ `any` types
+- ❌ Inline styles
+- ❌ New dependencies without approval
+
+### Cursor Composer Tips
+
+When using Composer for multi-file edits:
+
+1. **Read context first**: Ask to see related files
+2. **Follow patterns**: Match existing code style
+3. **Small iterations**: Don't change everything at once
+4. **Test as you go**: Verify each change works
+5. **Update docs**: Add to MEMORY.md if significant
+
+### Quick Commands
+
+```bash
+# Backend linting
+cd backend && ruff check . && ruff format .
+
+# Frontend linting  
+cd frontend && npm run lint
+
+# Run tests
+cd backend && pytest
+
+# Start dev environment
+start_complete_backend.bat  # Backend + Agent
+start_frontend.bat          # Frontend
+```
+
+## Project Stack
+
+**Backend:** Python 3.12 + FastAPI + SQLAlchemy (async) + LiveKit  
+**Frontend:** React 19 + TypeScript 6 + Vite 8  
+**Mobile:** Flutter 3.x + Dart  
+**AI:** Google Vertex AI (Gemini, STT, TTS, Embeddings)  
+**DB:** PostgreSQL (Supabase) + Qdrant (vectors)
+
+## Code Style
+
+### Python
+```python
+from __future__ import annotations
+# PEP 8, 100 char lines, type hints required
+async def function_name(param: str) -> ReturnType:
+    """Google-style docstring."""
+```
+
+### TypeScript
+```typescript
+// No semicolons, strict types, functional components
+interface Props {
+  name: string
+}
+export function Component({ name }: Props) {
+  // Implementation
+}
+```
+
+## Security Reminders
+
+- Never commit `.env` files
+- Never hardcode secrets
+- Validate all inputs
+- Use async database queries
+- Follow CORS policies
+
+## Questions?
+
+Check [AGENTS.md](AGENTS.md) for detailed rules and guidelines.
+
+**Last Updated:** January 2025

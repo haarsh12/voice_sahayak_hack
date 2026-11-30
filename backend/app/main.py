@@ -96,6 +96,16 @@ app.include_router(services_router)
 app.include_router(grievances_router)
 
 
+@app.get("/health")
+async def health_check():
+    """Health check endpoint for Docker and monitoring."""
+    return {
+        "status": "healthy",
+        "service": "sahayak-ai-backend",
+        "version": "0.2.0"
+    }
+
+
 if __name__ == "__main__":
     import uvicorn
 
