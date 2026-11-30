@@ -47,7 +47,7 @@ jobs:
     
     - name: Verify docker-compose syntax
       run: |
-        docker-compose config > /dev/null
+        docker compose config > /dev/null
     
     - name: Show build results
       run: |
