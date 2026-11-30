@@ -17,6 +17,22 @@ jobs:
     - name: Set up Docker Buildx
       uses: docker/setup-buildx-action@v2
     
+    - name: Create dummy .env for build
+      run: |
+        # Create minimal .env file for Docker build validation
+        cat > backend/.env << EOF
+        # Dummy environment for CI/CD build test
+        LIVEKIT_URL=wss://test.livekit.cloud
+        LIVEKIT_API_KEY=test_key
+        LIVEKIT_API_SECRET=test_secret
+        AGENT_NAME=sahayak-ai
+        DATABASE_URL=postgresql://test:test@localhost:5432/test
+        JWT_SECRET_KEY=test_jwt_secret_for_ci_build_only
+        GOOGLE_APPLICATION_CREDENTIALS=credentials.json
+        GEMINI_MODEL=gemini-3.5-flash
+        QDRANT_URL=http://localhost:6333
+        EOF
+    
     - name: Build backend image
       run: |
         docker build -f Dockerfile.backend -t sahayak-backend:test .
@@ -29,10 +45,11 @@ jobs:
       run: |
         docker build -f Dockerfile.agent -t sahayak-agent:test .
     
-    - name: Test docker-compose configuration
+    - name: Verify docker-compose syntax
       run: |
-        docker-compose config
+        docker-compose config > /dev/null
     
-    - name: Save build artifacts
+    - name: Show build results
       run: |
-        docker images
+        echo "✅ All Docker images built successfully"
+        docker images | grep sahayak
