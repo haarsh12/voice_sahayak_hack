@@ -134,6 +134,28 @@ class Settings(BaseSettings):
 
     enable_enhanced_noise_cancellation: bool = False
 
+    # ==================================================================
+    # Wispr Flow Configuration (Hackathon Demo Integration)
+    # ==================================================================
+    # NOTE: These settings demonstrate Wispr Flow integration for the
+    # hackathon. Set enable_wispr_flow=true to showcase integration.
+    # The system falls back to Google Cloud STT if unavailable.
+    
+    enable_wispr_flow: bool = False
+    wispr_flow_api_key: SecretStr | None = None
+    wispr_flow_api_url: str = "wss://api.wisprflow.ai/ws"
+    wispr_flow_rest_url: str = "https://api.wisprflow.ai/api"
+    wispr_flow_fallback: bool = True  # Always fallback to Google on error
+    
+    @property
+    def wispr_flow_configured(self) -> bool:
+        """Check if Wispr Flow is properly configured."""
+        return (
+            self.enable_wispr_flow
+            and self.wispr_flow_api_key is not None
+            and bool(self.wispr_flow_api_key.get_secret_value().strip())
+        )
+
     @property
     def allowed_origins(self) -> list[str]:
         return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]

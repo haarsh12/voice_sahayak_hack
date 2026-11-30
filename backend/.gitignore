@@ -87,11 +87,5 @@ test_*.py
 scratch.py
 debug.py
 
-# ===========================================
-# Keep These Files (should be in Git)
-# ===========================================
-# ✅ .env.example
-# ✅ requirements*.txt
-# ✅ app/ (all Python code)
-# ✅ tests/ (all test files)
-# ✅ *.md (documentation)
+
+random.md
